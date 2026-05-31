@@ -1,5 +1,6 @@
 <div class="canvas-workbook-wrapper" style="font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f8; color: #333333; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 40px;">
     
+    <!-- CSS STYLING FOR EMBED & PRINT OUTS -->
     <style>
         .canvas-slide {
             background-color: #ffffff;
@@ -50,8 +51,8 @@
         }
 
         .split-container { display: flex; gap: 30px; margin-top: 10px; }
-        .column-left { flex: 1.2; }
-        .column-right { flex: 0.8; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; padding: 15px; }
+        .column-left { flex: 1.1; }
+        .column-right { flex: 0.9; }
 
         /* Student Inputs & Forms */
         .canvas-slide input[type="text"] {
@@ -116,7 +117,7 @@
         }
         .pdf-trigger-btn:hover { background-color: #b31b1b; }
 
-        /* PRINT CONFIGURATION - Forces clean A4/Landscape breaks when saving to PDF */
+        /* PRINT CONFIGURATION */
         @media print {
             body { background-color: #ffffff !important; padding: 0 !important; }
             .canvas-workbook-wrapper { gap: 0 !important; padding: 0 !important; background: none !important; }
@@ -135,113 +136,118 @@
         }
     </style>
 
+    <!-- SLIDE 1: WELCOME SCREEN -->
     <div class="canvas-slide">
         <div style="margin: auto 0;">
             <h1>Computer Science Revision Workbook</h1>
-            <h2>End of Year Assessment Prep Booster</h2>
-            <p>Type directly into the dashed spaces across these slides during our lesson. Once finished, use the red button on the final slide to export your entire completed file as a revision PDF guide.</p>
+            <h2>End of Year Revision Basics</h2>
+            <p>Welcome to your revision workbook. Click inside the dashed boxes to type your answers as we go through the presentation. At the end of the lesson, you will save this whole file as a PDF to keep for your revision!</p>
             
             <div style="display: flex; gap: 20px; margin-top: 30px; width: 80%;">
                 <div style="flex: 1;">
-                    <h3>Student Full Name:</h3>
-                    <input type="text" placeholder="Click and type your name...">
+                    <h3>Your Name:</h3>
+                    <input type="text" placeholder="Type your name here...">
                 </div>
                 <div style="flex: 1;">
-                    <h3>Class / Date:</h3>
-                    <input type="text" placeholder="e.g., Year 9 / May 2026...">
+                    <h3>Class:</h3>
+                    <input type="text" placeholder="e.g., Year 9...">
                 </div>
             </div>
         </div>
-        <div class="canvas-footer"><span>Interactive Canvas Workbook</span><span>Slide 1</span></div>
+        <div class="canvas-footer"><span>Year 9 Computer Science Revision</span><span>Slide 1</span></div>
     </div>
 
+    <!-- SLIDE 2: HARDWARE MODULE -->
     <div class="canvas-slide">
         <div class="timer-badge">Task 1 • 5 Mins</div>
-        <h2>1. Computer Architecture Frameworks</h2>
-        <p>Complete the systems configuration chart. Remember to use the terms <span class="keyword">volatile</span> and <span class="keyword">non-volatile</span> accurately to secure full descriptive points.</p>
+        <h2>1. Memory and Storage Basics</h2>
+        <p>Fill in the blank boxes in the table below. Use the keywords <span class="keyword">volatile</span> (temporary) and <span class="keyword">non-volatile</span> (permanent) to describe RAM and Storage.</p>
         
         <table class="workbook-table">
             <thead>
                 <tr>
-                    <th style="width: 25%;">Hardware Module</th>
-                    <th style="width: 25%;">Volatile / Non-Volatile?</th>
-                    <th style="width: 50%;">Core Purpose & Responsibility in the Machine</th>
+                    <th style="width: 25%;">Component</th>
+                    <th style="width: 25%;">Is it Volatile or Non-Volatile?</th>
+                    <th style="width: 50%;">What is its main job?</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>CPU Core</strong></td>
+                    <td><strong>Processor (CPU)</strong></td>
                     <td>N/A</td>
-                    <td>Runs code instructions continuously via the Fetch-Decode-Execute cycle.</td>
+                    <td>The "brain" of the computer. It carries out instructions using the Fetch-Decode-Execute cycle.</td>
                 </tr>
                 <tr>
-                    <td><strong>System RAM</strong></td>
-                    <td><input type="text" placeholder="Type answer here..."></td>
-                    <td><input type="text" placeholder="What does RAM store while a program is active?"></td>
+                    <td><strong>RAM</strong></td>
+                    <td><input type="text" placeholder="Type here..."></td>
+                    <td><input type="text" placeholder="What does RAM hold while the computer is turned on?"></td>
                 </tr>
                 <tr>
-                    <td><strong>Secondary Storage</strong></td>
-                    <td><input type="text" placeholder="Type answer here..."></td>
-                    <td><input type="text" placeholder="Why do files remain intact on an SSD/HDD?"></td>
+                    <td><strong>Secondary Storage</strong> (SSD/HDD)</td>
+                    <td><input type="text" placeholder="Type here..."></td>
+                    <td><input type="text" placeholder="Why do we need storage even when the computer is turned off?"></td>
                 </tr>
             </tbody>
         </table>
-        <div class="canvas-footer"><span>Topic 1: System Infrastructure</span><span>Slide 2</span></div>
+        <div class="canvas-footer"><span>Topic 1: Computer Systems</span><span>Slide 2</span></div>
     </div>
 
+    <!-- SLIDE 3: HARDWARE CHALLENGE (THE ESSAY QUESTION) -->
     <div class="canvas-slide">
         <div class="timer-badge">Task 1 Challenge</div>
-        <h2>Hardware Application Challenge</h2>
-        <h3>Analyse the Situation:</h3>
-        <p>You are typing a vital Python program script during an online lesson. Suddenly, your machine's battery dies completely before you have clicked 'Save'.</p>
-        <p>Using your knowledge of system infrastructure layout, explain **exactly** what happens to the code lines you were actively modifying inside the workspace.</p>
+        <h2>Computer Systems Challenge</h2>
+        <h3>The Filing Cabinet Analogy:</h3>
+        <p>Think about the lesson slides: RAM is like your <strong>working desk space</strong>, and Secondary Storage is like a <strong>permanent filing cabinet</strong>.</p>
+        <p>Imagine you are writing a Python program and the computer suddenly loses power before you save it. Explain what happens to your work and why, using the desk and filing cabinet idea.</p>
         
-        <textarea placeholder="Type your narrative description here... explain what happens to data inside volatile arrays when electrical current ceases."></textarea>
-        <div class="canvas-footer"><span>Topic 1: System Infrastructure</span><span>Slide 3</span></div>
+        <textarea placeholder="Type your answer here... Hint: Think about which memory clears out completely when the power goes off."></textarea>
+        <div class="canvas-footer"><span>Topic 1: Computer Systems</span><span>Slide 3</span></div>
     </div>
 
+    <!-- SLIDE 4: INPUT & OUTPUT PERIPHERALS -->
     <div class="canvas-slide">
         <div class="timer-badge">Task 2 • 5 Mins</div>
-        <h2>2. Peripherals, Sensors & Actuators</h2>
-        <p>Map the correct classification and automation profiles for the operational tracking equipment below. (Remember: an <span class="keyword">actuator</span> is an output device that converts commands into real physical force/movement).</p>
+        <h2>2. Input, Output and Actuators</h2>
+        <p>Decide whether each device is an <strong>Input</strong>, an <strong>Output</strong>, or <strong>Both</strong>. Remember from the slides: an <span class="keyword">actuator</span> is a special output device that creates physical movement (like a motor turning a fan).</p>
         
         <table class="workbook-table">
             <thead>
                 <tr>
-                    <th style="width: 35%;">System Hardware Device</th>
-                    <th style="width: 25%;">Input / Output / Both</th>
-                    <th style="width: 40%;">Real-World Applied Automation Task</th>
+                    <th style="width: 35%;">Device</th>
+                    <th style="width: 25%;">Input, Output, or Both?</th>
+                    <th style="width: 40%;">What is it used for?</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Temperature Sensor Assembly</strong></td>
-                    <td><input type="text" placeholder="Input or Output?"></td>
-                    <td>Monitors heat variables inside automated greenhouses.</td>
+                    <td><strong>Temperature Sensor</strong></td>
+                    <td><input type="text" placeholder="Type here..."></td>
+                    <td>Measures how hot or cold an environment is.</td>
                 </tr>
                 <tr>
                     <td><strong>Electric Motor (Actuator)</strong></td>
-                    <td><input type="text" placeholder="Input or Output?"></td>
-                    <td><input type="text" placeholder="What mechanical action does this execute?"></td>
+                    <td><input type="text" placeholder="Type here..."></td>
+                    <td><input type="text" placeholder="What kind of physical work can this do?"></td>
                 </tr>
                 <tr>
-                    <td><strong>Interactive Touchscreen Panel</strong></td>
-                    <td><input type="text" placeholder="Input, Output, or Both?"></td>
-                    <td><input type="text" placeholder="How does a user read and send data?"></td>
+                    <td><strong>Smartphone Screen</strong></td>
+                    <td><input type="text" placeholder="Type here..."></td>
+                    <td><input type="text" placeholder="How does it let you put data in AND see things?"></td>
                 </tr>
             </tbody>
         </table>
-        <div class="canvas-footer"><span>Topic 1: System Infrastructure</span><span>Slide 4</span></div>
+        <div class="canvas-footer"><span>Topic 1: Computer Systems</span><span>Slide 4</span></div>
     </div>
 
+    <!-- SLIDE 5: PYTHON SELECTION DEBUGGING -->
     <div class="canvas-slide">
         <div class="timer-badge">Task 3a • 5 Mins</div>
-        <h2>3. Python Control Flow: Selection</h2>
-        <p>The code segment block on the left throws fatal syntax flags. Spot the bugs and write a clean, bug-free, executable code string inside the workspace container on the right.</p>
+        <h2>3. Basics of Python: Selection (If/Else)</h2>
+        <p>The code on the left has errors and won't run. Look at it carefully, find the missing colons and incorrect symbols, and write the corrected code into the box on the right.</p>
         
         <div class="split-container">
             <div class="column-left">
-                <h3>Defective Code Script:</h3>
+                <h3>Broken Code:</h3>
                 <div class="code-display">
                     if password = "SecurePass123"<br>
                     &nbsp;&nbsp;&nbsp;&nbsp;print("Access Granted")<br>
@@ -249,112 +255,119 @@
                     &nbsp;&nbsp;&nbsp;&nbsp;print("Access Denied")
                 </div>
             </div>
-            <div class="column-right" style="background:transparent; padding:0; border:none;">
-                <h3>Your Debugged Executable Code:</h3>
-                <textarea style="font-family: 'Courier New', monospace; height: 130px; border-color: #C62828;" placeholder="Fix assignment symbols and add colons..."></textarea>
+            <div class="column-right">
+                <h3>Your Corrected Code:</h3>
+                <textarea style="font-family: 'Courier New', monospace; height: 130px; border-color: #C62828;" placeholder="Hint: Remember to use == for checking a password, and don't forget the colons!"></textarea>
             </div>
         </div>
-        <div class="canvas-footer"><span>Topic 2: Software Development</span><span>Slide 5</span></div>
+        <div class="canvas-footer"><span>Topic 2: Python Programming</span><span>Slide 5</span></div>
     </div>
 
+    <!-- SLIDE 6: PYTHON FOR LOOPS -->
     <div class="canvas-slide">
         <div class="timer-badge">Task 3b • 5 Mins</div>
-        <h2>3. Python Iteration: The Loop Variable</h2>
-        <p>In code loops, the <span class="keyword">loop variable</span> acts as an internal automatic <span class="keyword">counter</span> that step-tracks current execution iterations.</p>
+        <h2>3. Basics of Python: The For Loop</h2>
+        <p>In a <code>for</code> loop, the <span class="keyword">loop variable</span> (the letter <code>i</code>) acts as an automatic <span class="keyword">counter</span> that counts each loop round.</p>
         
         <div class="split-container">
             <div class="column-left" style="flex: 1;">
+                <h3>Look at this code loop:</h3>
                 <div class="code-display" style="margin-top: 15px;">
                     for i in range(1, 5):<br>
                     &nbsp;&nbsp;&nbsp;&nbsp;print("Loop round:", i)
                 </div>
             </div>
-            <div class="column-right" style="flex: 1; background: transparent; border: none; padding: 0; display: flex; flex-direction: column; gap: 15px;">
+            <div class="column-right" style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
                 <div>
-                    <strong>1. What precise starting integer value does counter <code>i</code> assume?</strong>
-                    <input type="text" placeholder="Initial value...">
+                    <strong>1. What number does the counter <code>i</code> start counting from?</strong>
+                    <input type="text" placeholder="Type the start number...">
                 </div>
                 <div>
-                    <strong>2. Write out the exact resulting display console printout:</strong>
+                    <strong>2. Write down exactly what will show on the screen when this code runs:</strong>
                     <textarea style="height: 70px;" placeholder="Line 1: ...&#10;Line 2: ..."></textarea>
                 </div>
             </div>
         </div>
-        <div class="canvas-footer"><span>Topic 2: Software Development</span><span>Slide 6</span></div>
+        <div class="canvas-footer"><span>Topic 2: Python Programming</span><span>Slide 6</span></div>
     </div>
 
+    <!-- SLIDE 7: AI & CYBERSECURITY Basics -->
     <div class="canvas-slide">
         <div class="timer-badge">Task 4 • 10 Mins</div>
-        <h2>4. AI Paradigms & System Cybersecurity</h2>
+        <h2>4. AI and Cybersecurity Basics</h2>
         
-        <div class="split-container" style="height: 100%;">
+        <div class="split-container">
             <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
                 <h3>Part A: Machine Learning</h3>
-                <p style="font-size: 11pt; margin: 0;">Explain how a dynamic <span class="keyword">Machine Learning</span> classification model builds logical connections differently from traditional static code.</p>
-                <textarea style="height: 110px;" placeholder="How do data tables help the algorithm identify structural loops without programmer text pathways?"></textarea>
+                <p style="font-size: 11pt; margin: 0;">What makes <span class="keyword">Machine Learning</span> different from a normal computer program?</p>
+                <textarea style="height: 110px;" placeholder="Hint: Think about how an AI learns from examples and patterns in data, instead of just following fixed rules written by a programmer."></textarea>
             </div>
             <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
-                <h3>Part B: Phishing Threat Identification</h3>
-                <p style="font-size: 10.5pt; margin: 0; line-height: 1.4; border-left: 3px solid #C62828; padding-left: 8px;">An inbox gets a message from <code>admin@sch00l-system-portal.net</code> marked <code>"URGENT: Verify credentials in 10 mins or lose data!"</code> containing a shortened link.</p>
-                <input type="text" placeholder="Red Flag 1 (Check domain naming tricks...)">
-                <input type="text" placeholder="Red Flag 2 (Check artificial sense of emergency...)">
-                <input type="text" placeholder="Red Flag 3 (Check destination hyperlink hiding...)">
+                <h3>Part B: Phishing E-mails</h3>
+                <p style="font-size: 10.5pt; margin: 0; line-height: 1.4; border-left: 3px solid #C62828; padding-left: 8px;">An email arrives from <code>security-alert@netw0rk-login.net</code> saying: <code>"URGENT: Click this link in 5 minutes to reset your school password or your account will be deleted!"</code></p>
+                <input type="text" placeholder="Red Flag 1: (Look at the spelling in the email address...)">
+                <input type="text" placeholder="Red Flag 2: (Look at the tone of voice / the panic...)">
+                <input type="text" placeholder="Red Flag 3: (What are they trying to force you to click?...)">
             </div>
         </div>
-        <div class="canvas-footer"><span>Topic 3 & 4: Frontiers & System Safety</span><span>Slide 7</span></div>
+        <div class="canvas-footer"><span>Topic 3 & 4: AI & Cybersecurity</span><span>Slide 7</span></div>
     </div>
 
+    <!-- SLIDE 8: HTML / CSS BASICS -->
     <div class="canvas-slide">
         <div class="timer-badge">Task 5 • 5 Mins</div>
-        <h2>5. Web Interfaces: HTML vs CSS Frameworks</h2>
-        <p>Web browser render modules partition structural text components from interactive display presentation elements:</p>
+        <h2>5. Web Design: HTML and CSS Basics</h2>
+        <p>Web pages are built using two different tools that do different jobs:</p>
         <ul>
-            <li><strong>HTML Layer:</strong> Builds the raw skeleton data nodes (uses syntax markup code indicators like <code>&lt;p&gt;</code>).</li>
-            <li><strong>CSS Layer:</strong> Dictates style rules, presentation boundaries, alignments, and background <span class="keyword">colours</span>.</li>
+            <li><strong>HTML Layer:</strong> Builds the basic <strong>skeleton</strong> of the page (paragraphs, headings, and lists). It uses tags like <code>&lt;p&gt;</code>.</li>
+            <li><strong>CSS Layer:</strong> Controls the <strong>styling</strong> and decoration of the page (changing fonts and layout <span class="keyword">colours</span>).</li>
         </ul>
         
         <table class="workbook-table">
             <thead>
                 <tr>
-                    <th style="width: 25%;">Layer Language</th>
-                    <th style="width: 45%;">Core Responsibility Alignment Description</th>
-                    <th style="width: 30%;">Syntax Code Configuration Sample</th>
+                    <th style="width: 25%;">Web Language</th>
+                    <th style="width: 45%;">What is its main job?</th>
+                    <th style="width: 30%;">Example Code</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>HTML Structure</strong></td>
-                    <td>Handles headings, text boxes, data graphs, and asset layout roots.</td>
-                    <td><input type="text" placeholder="Type an HTML tag example (e.g., <h1>...)"></td>
+                    <td><strong>HTML</strong></td>
+                    <td>Creates the structure and adds content to the page.</td>
+                    <td><input type="text" placeholder="Give an example of an HTML tag..."></td>
                 </tr>
                 <tr>
-                    <td><strong>CSS Presentation</strong></td>
-                    <td><input type="text" placeholder="What characteristics does CSS control on a layout?"></td>
+                    <td><strong>CSS</strong></td>
+                    <td><input type="text" placeholder="What does CSS change on a web page?"></td>
                     <td><code>h1 { color: #007BA6; }</code></td>
                 </tr>
             </tbody>
         </table>
-        <div class="canvas-footer"><span>Topic 5: Web UI Architecture</span><span>Slide 8</span></div>
+        <div class="canvas-footer"><span>Topic 5: HTML & CSS Web Design</span><span>Slide 8</span></div>
     </div>
 
+    <!-- SLIDE 9: SELF ASSESSMENT & SAVE EXPORT -->
     <div class="canvas-slide">
-        <h2>Interactive Revision Verification Checklist</h2>
-        <p>Tick your confidence milestones below, then click the export command script button to print your completed work file directly to a storage directory or local PDF file.</p>
+        <h2>End of Lesson Revision Checklist</h2>
+        <p>Tick the boxes below to check your confidence levels before clicking the red button to save your entire workbook as a PDF file!</p>
         
         <div class="check-grid">
-            <div class="check-item"><input type="checkbox" id="v1"><label for="v1"><strong>Hardware:</strong> Differentiate volatile RAM from storage arrays.</label></div>
-            <div class="check-item"><input type="checkbox" id="v2"><label for="v2"><strong>Loops:</strong> Trace the automatic internal loop counter increments.</label></div>
-            <div class="check-item"><input type="checkbox" id="v3"><label for="v3"><strong>Peripherals:</strong> Categorise facility environmental sensors & actuators.</label></div>
-            <div class="check-item"><input type="checkbox" id="v4"><label for="v4"><strong>AI Models:</strong> Explain data matrix training paradigms.</label></div>
-            <div class="check-item"><input type="checkbox" id="v5"><label for="v5"><strong>Decisions:</strong> Debug syntax flaws in condition assignment blocks.</label></div>
-            <div class="check-item"><input type="checkbox" id="v6"><label for="v6"><strong>Cybersecurity:</strong> Isolate phishing lure parameters securely.</label></div>
+            <div class="check-item"><input type="checkbox" id="v1"><label for="v1">I know the difference between temporary RAM and permanent storage.</label></div>
+            <div class="check-item"><input type="checkbox" id="v2"><label for="v2">I can find errors in an <code>if/else</code> statement in Python.</label></div>
+            <div class="check-item"><input type="checkbox" id="v3"><label for="v3">I can spot input sensors and mechanical output actuators.</label></div>
+            <div class="check-item"><input type="checkbox" id="v4"><label for="v4">I know how a loop variable works as an automatic counter.</label></div>
+            <div class="check-item"><input type="checkbox" id="v5"><label for="v5">I understand how AI models learn patterns from data examples.</label></div>
+            <div class="check-item"><input type="checkbox" id="v6"><label for="v6">I can spot the red flags in a fake phishing scam email.</label></div>
+            <div class="check-item"><input type="checkbox" id="v7"><label for="v7">I know that HTML is the structure and CSS handles the styling.</label></div>
         </div>
 
         <div style="margin-top: 35px; text-align: center;">
-            <button type="button" class="pdf-trigger-btn" onclick="window.print();">📥 Save Workbook as PDF</button>
-            <p style="font-size: 10pt; color: #666; margin-top: 10px;">Ensure the destination layout is set to 'Save as PDF' and layout profile option is configured to 'Landscape' for optimal alignment!</p>
+            <!-- PRINT TRIGGERS JAVASCRIPT SYSTEM ENGINE -->
+            <button type="button" class="pdf-trigger-btn" onclick="window.print();">📥 Save My Workbook as PDF</button>
+            <p style="font-size: 10pt; color: #666; margin-top: 10px;">When the print settings open up, make sure to change the layout to <strong>'Landscape'</strong> so the slides look perfect!</p>
         </div>
-        <div class="canvas-footer"><span>Workbook Execution Terminated</span><span>Slide 9</span></div>
+        <div class="canvas-footer"><span>Workbook Complete</span><span>Slide 9</span></div>
     </div>
 
 </div>
