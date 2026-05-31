@@ -1,0 +1,360 @@
+<div class="canvas-workbook-wrapper" style="font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f8; color: #333333; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 40px;">
+    
+    <style>
+        .canvas-slide {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 950px;
+            min-height: 550px;
+            padding: 40px 50px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-sizing: border-box;
+            border: 1px solid #e1e4e6;
+        }
+
+        /* Brand Headers (#007BA6) */
+        .canvas-slide h1 { color: #007BA6; font-size: 26pt; margin: 0 0 10px 0; font-weight: 700; }
+        .canvas-slide h2 { color: #007BA6; font-size: 20pt; margin: 0 0 15px 0; border-bottom: 3px solid #007BA6; padding-bottom: 5px; }
+        .canvas-slide h3 { color: #333333; font-size: 14pt; margin: 10px 0; }
+        .canvas-slide p, .canvas-slide li { font-size: 12pt; line-height: 1.6; }
+        
+        /* Key Terms (#C62828) */
+        .keyword { color: #C62828; font-weight: bold; }
+
+        /* Timer Badge visual */
+        .timer-badge {
+            position: absolute;
+            top: 40px;
+            right: 50px;
+            background-color: #007BA6;
+            color: #ffffff;
+            padding: 4px 14px;
+            font-size: 10pt;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+
+        .canvas-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            font-size: 9.5pt;
+            color: #777777;
+            border-top: 1px solid #eeeeee;
+            padding-top: 15px;
+        }
+
+        .split-container { display: flex; gap: 30px; margin-top: 10px; }
+        .column-left { flex: 1.2; }
+        .column-right { flex: 0.8; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 6px; padding: 15px; }
+
+        /* Student Inputs & Forms */
+        .canvas-slide input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #007BA6;
+            border-radius: 6px;
+            background-color: #fdfdfd;
+            font-family: inherit;
+            font-size: 11pt;
+            box-sizing: border-box;
+        }
+
+        .canvas-slide textarea {
+            width: 100%;
+            height: 110px;
+            padding: 12px;
+            border: 2px dashed #007BA6;
+            border-radius: 6px;
+            background-color: #fdfdfd;
+            font-family: inherit;
+            font-size: 11pt;
+            resize: none;
+            box-sizing: border-box;
+        }
+
+        .canvas-slide input[type="text"]:focus, .canvas-slide textarea:focus {
+            background-color: #ffffff;
+            border: 2px solid #C62828;
+            outline: none;
+        }
+
+        table.workbook-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        table.workbook-table th, table.workbook-table td { border: 1px solid #dddddd; padding: 8px 12px; text-align: left; }
+        table.workbook-table th { background-color: #007BA6; color: #ffffff; font-size: 11pt; }
+
+        .code-display {
+            background-color: #f4f5f7;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 4px solid #C62828;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11pt;
+        }
+
+        .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .check-item { display: flex; align-items: center; gap: 10px; font-size: 11pt; }
+        .check-item input { width: 18px; height: 18px; accent-color: #007BA6; }
+
+        /* EXPORT BUTTON STYLE */
+        .pdf-trigger-btn {
+            background-color: #C62828;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 13pt;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(198, 40, 40, 0.2);
+            transition: background 0.2s;
+        }
+        .pdf-trigger-btn:hover { background-color: #b31b1b; }
+
+        /* PRINT CONFIGURATION - Forces clean A4/Landscape breaks when saving to PDF */
+        @media print {
+            body { background-color: #ffffff !important; padding: 0 !important; }
+            .canvas-workbook-wrapper { gap: 0 !important; padding: 0 !important; background: none !important; }
+            .canvas-slide { 
+                width: 100% !important; 
+                max-width: 100% !important;
+                height: 100vh !important;
+                page-break-after: always !important; 
+                box-shadow: none !important; 
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 30px !important;
+            }
+            .pdf-trigger-btn, .timer-badge { display: none !important; }
+            input[type="text"], textarea { border: 1px solid #999999 !important; background: transparent !important; }
+        }
+    </style>
+
+    <div class="canvas-slide">
+        <div style="margin: auto 0;">
+            <h1>Computer Science Revision Workbook</h1>
+            <h2>End of Year Assessment Prep Booster</h2>
+            <p>Type directly into the dashed spaces across these slides during our lesson. Once finished, use the red button on the final slide to export your entire completed file as a revision PDF guide.</p>
+            
+            <div style="display: flex; gap: 20px; margin-top: 30px; width: 80%;">
+                <div style="flex: 1;">
+                    <h3>Student Full Name:</h3>
+                    <input type="text" placeholder="Click and type your name...">
+                </div>
+                <div style="flex: 1;">
+                    <h3>Class / Date:</h3>
+                    <input type="text" placeholder="e.g., Year 9 / May 2026...">
+                </div>
+            </div>
+        </div>
+        <div class="canvas-footer"><span>Interactive Canvas Workbook</span><span>Slide 1</span></div>
+    </div>
+
+    <div class="canvas-slide">
+        <div class="timer-badge">Task 1 • 5 Mins</div>
+        <h2>1. Computer Architecture Frameworks</h2>
+        <p>Complete the systems configuration chart. Remember to use the terms <span class="keyword">volatile</span> and <span class="keyword">non-volatile</span> accurately to secure full descriptive points.</p>
+        
+        <table class="workbook-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Hardware Module</th>
+                    <th style="width: 25%;">Volatile / Non-Volatile?</th>
+                    <th style="width: 50%;">Core Purpose & Responsibility in the Machine</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>CPU Core</strong></td>
+                    <td>N/A</td>
+                    <td>Runs code instructions continuously via the Fetch-Decode-Execute cycle.</td>
+                </tr>
+                <tr>
+                    <td><strong>System RAM</strong></td>
+                    <td><input type="text" placeholder="Type answer here..."></td>
+                    <td><input type="text" placeholder="What does RAM store while a program is active?"></td>
+                </tr>
+                <tr>
+                    <td><strong>Secondary Storage</strong></td>
+                    <td><input type="text" placeholder="Type answer here..."></td>
+                    <td><input type="text" placeholder="Why do files remain intact on an SSD/HDD?"></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="canvas-footer"><span>Topic 1: System Infrastructure</span><span>Slide 2</span></div>
+    </div>
+
+    <div class="canvas-slide">
+        <div class="timer-badge">Task 1 Challenge</div>
+        <h2>Hardware Application Challenge</h2>
+        <h3>Analyse the Situation:</h3>
+        <p>You are typing a vital Python program script during an online lesson. Suddenly, your machine's battery dies completely before you have clicked 'Save'.</p>
+        <p>Using your knowledge of system infrastructure layout, explain **exactly** what happens to the code lines you were actively modifying inside the workspace.</p>
+        
+        <textarea placeholder="Type your narrative description here... explain what happens to data inside volatile arrays when electrical current ceases."></textarea>
+        <div class="canvas-footer"><span>Topic 1: System Infrastructure</span><span>Slide 3</span></div>
+    </div>
+
+    <div class="canvas-slide">
+        <div class="timer-badge">Task 2 • 5 Mins</div>
+        <h2>2. Peripherals, Sensors & Actuators</h2>
+        <p>Map the correct classification and automation profiles for the operational tracking equipment below. (Remember: an <span class="keyword">actuator</span> is an output device that converts commands into real physical force/movement).</p>
+        
+        <table class="workbook-table">
+            <thead>
+                <tr>
+                    <th style="width: 35%;">System Hardware Device</th>
+                    <th style="width: 25%;">Input / Output / Both</th>
+                    <th style="width: 40%;">Real-World Applied Automation Task</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Temperature Sensor Assembly</strong></td>
+                    <td><input type="text" placeholder="Input or Output?"></td>
+                    <td>Monitors heat variables inside automated greenhouses.</td>
+                </tr>
+                <tr>
+                    <td><strong>Electric Motor (Actuator)</strong></td>
+                    <td><input type="text" placeholder="Input or Output?"></td>
+                    <td><input type="text" placeholder="What mechanical action does this execute?"></td>
+                </tr>
+                <tr>
+                    <td><strong>Interactive Touchscreen Panel</strong></td>
+                    <td><input type="text" placeholder="Input, Output, or Both?"></td>
+                    <td><input type="text" placeholder="How does a user read and send data?"></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="canvas-footer"><span>Topic 1: System Infrastructure</span><span>Slide 4</span></div>
+    </div>
+
+    <div class="canvas-slide">
+        <div class="timer-badge">Task 3a • 5 Mins</div>
+        <h2>3. Python Control Flow: Selection</h2>
+        <p>The code segment block on the left throws fatal syntax flags. Spot the bugs and write a clean, bug-free, executable code string inside the workspace container on the right.</p>
+        
+        <div class="split-container">
+            <div class="column-left">
+                <h3>Defective Code Script:</h3>
+                <div class="code-display">
+                    if password = "SecurePass123"<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print("Access Granted")<br>
+                    else<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print("Access Denied")
+                </div>
+            </div>
+            <div class="column-right" style="background:transparent; padding:0; border:none;">
+                <h3>Your Debugged Executable Code:</h3>
+                <textarea style="font-family: 'Courier New', monospace; height: 130px; border-color: #C62828;" placeholder="Fix assignment symbols and add colons..."></textarea>
+            </div>
+        </div>
+        <div class="canvas-footer"><span>Topic 2: Software Development</span><span>Slide 5</span></div>
+    </div>
+
+    <div class="canvas-slide">
+        <div class="timer-badge">Task 3b • 5 Mins</div>
+        <h2>3. Python Iteration: The Loop Variable</h2>
+        <p>In code loops, the <span class="keyword">loop variable</span> acts as an internal automatic <span class="keyword">counter</span> that step-tracks current execution iterations.</p>
+        
+        <div class="split-container">
+            <div class="column-left" style="flex: 1;">
+                <div class="code-display" style="margin-top: 15px;">
+                    for i in range(1, 5):<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;print("Loop round:", i)
+                </div>
+            </div>
+            <div class="column-right" style="flex: 1; background: transparent; border: none; padding: 0; display: flex; flex-direction: column; gap: 15px;">
+                <div>
+                    <strong>1. What precise starting integer value does counter <code>i</code> assume?</strong>
+                    <input type="text" placeholder="Initial value...">
+                </div>
+                <div>
+                    <strong>2. Write out the exact resulting display console printout:</strong>
+                    <textarea style="height: 70px;" placeholder="Line 1: ...&#10;Line 2: ..."></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="canvas-footer"><span>Topic 2: Software Development</span><span>Slide 6</span></div>
+    </div>
+
+    <div class="canvas-slide">
+        <div class="timer-badge">Task 4 • 10 Mins</div>
+        <h2>4. AI Paradigms & System Cybersecurity</h2>
+        
+        <div class="split-container" style="height: 100%;">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+                <h3>Part A: Machine Learning</h3>
+                <p style="font-size: 11pt; margin: 0;">Explain how a dynamic <span class="keyword">Machine Learning</span> classification model builds logical connections differently from traditional static code.</p>
+                <textarea style="height: 110px;" placeholder="How do data tables help the algorithm identify structural loops without programmer text pathways?"></textarea>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+                <h3>Part B: Phishing Threat Identification</h3>
+                <p style="font-size: 10.5pt; margin: 0; line-height: 1.4; border-left: 3px solid #C62828; padding-left: 8px;">An inbox gets a message from <code>admin@sch00l-system-portal.net</code> marked <code>"URGENT: Verify credentials in 10 mins or lose data!"</code> containing a shortened link.</p>
+                <input type="text" placeholder="Red Flag 1 (Check domain naming tricks...)">
+                <input type="text" placeholder="Red Flag 2 (Check artificial sense of emergency...)">
+                <input type="text" placeholder="Red Flag 3 (Check destination hyperlink hiding...)">
+            </div>
+        </div>
+        <div class="canvas-footer"><span>Topic 3 & 4: Frontiers & System Safety</span><span>Slide 7</span></div>
+    </div>
+
+    <div class="canvas-slide">
+        <div class="timer-badge">Task 5 • 5 Mins</div>
+        <h2>5. Web Interfaces: HTML vs CSS Frameworks</h2>
+        <p>Web browser render modules partition structural text components from interactive display presentation elements:</p>
+        <ul>
+            <li><strong>HTML Layer:</strong> Builds the raw skeleton data nodes (uses syntax markup code indicators like <code>&lt;p&gt;</code>).</li>
+            <li><strong>CSS Layer:</strong> Dictates style rules, presentation boundaries, alignments, and background <span class="keyword">colours</span>.</li>
+        </ul>
+        
+        <table class="workbook-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Layer Language</th>
+                    <th style="width: 45%;">Core Responsibility Alignment Description</th>
+                    <th style="width: 30%;">Syntax Code Configuration Sample</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>HTML Structure</strong></td>
+                    <td>Handles headings, text boxes, data graphs, and asset layout roots.</td>
+                    <td><input type="text" placeholder="Type an HTML tag example (e.g., <h1>...)"></td>
+                </tr>
+                <tr>
+                    <td><strong>CSS Presentation</strong></td>
+                    <td><input type="text" placeholder="What characteristics does CSS control on a layout?"></td>
+                    <td><code>h1 { color: #007BA6; }</code></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="canvas-footer"><span>Topic 5: Web UI Architecture</span><span>Slide 8</span></div>
+    </div>
+
+    <div class="canvas-slide">
+        <h2>Interactive Revision Verification Checklist</h2>
+        <p>Tick your confidence milestones below, then click the export command script button to print your completed work file directly to a storage directory or local PDF file.</p>
+        
+        <div class="check-grid">
+            <div class="check-item"><input type="checkbox" id="v1"><label for="v1"><strong>Hardware:</strong> Differentiate volatile RAM from storage arrays.</label></div>
+            <div class="check-item"><input type="checkbox" id="v2"><label for="v2"><strong>Loops:</strong> Trace the automatic internal loop counter increments.</label></div>
+            <div class="check-item"><input type="checkbox" id="v3"><label for="v3"><strong>Peripherals:</strong> Categorise facility environmental sensors & actuators.</label></div>
+            <div class="check-item"><input type="checkbox" id="v4"><label for="v4"><strong>AI Models:</strong> Explain data matrix training paradigms.</label></div>
+            <div class="check-item"><input type="checkbox" id="v5"><label for="v5"><strong>Decisions:</strong> Debug syntax flaws in condition assignment blocks.</label></div>
+            <div class="check-item"><input type="checkbox" id="v6"><label for="v6"><strong>Cybersecurity:</strong> Isolate phishing lure parameters securely.</label></div>
+        </div>
+
+        <div style="margin-top: 35px; text-align: center;">
+            <button type="button" class="pdf-trigger-btn" onclick="window.print();">📥 Save Workbook as PDF</button>
+            <p style="font-size: 10pt; color: #666; margin-top: 10px;">Ensure the destination layout is set to 'Save as PDF' and layout profile option is configured to 'Landscape' for optimal alignment!</p>
+        </div>
+        <div class="canvas-footer"><span>Workbook Execution Terminated</span><span>Slide 9</span></div>
+    </div>
+
+</div>
